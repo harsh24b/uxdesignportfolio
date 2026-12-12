@@ -133,9 +133,6 @@
             <li class="sidebar-nav-item">
               <a href="#working" class="sidebar-nav-link" data-topic="working">Final Solution</a>
             </li>
-            <li class="sidebar-nav-item">
-              <a href="#usability-testing" class="sidebar-nav-link" data-topic="usability-testing">Uber Usability Testing</a>
-            </li>
           </ul>
         </nav>
       </aside>
@@ -211,14 +208,8 @@
           </div>
 
           <div class="slide-section" id="working" data-topic="working">
-            <img src="Infotainment/11.webp?v=2" alt="Final Solution - Rotary Controller" class="topic-image" loading="lazy">
-          </div>
-
-          <div class="slide-section" id="usability-testing" data-topic="usability-testing">
-            <img src="Infotainment/12.webp?v=2" alt="Uber Usability Testing Part 1" class="topic-image" loading="lazy">
-            <img src="Infotainment/13.webp?v=2" alt="Uber Usability Testing Part 2" class="topic-image" loading="lazy">
-            <img src="Infotainment/14.webp?v=2" alt="Uber Usability Testing Part 3" class="topic-image" loading="lazy">
-            <img src="Infotainment/15.webp?v=2" alt="Uber Usability Testing Part 4" class="topic-image" loading="lazy">
+            <img src="Infotainment/11.webp?v=3" alt="Final Solution - Rotary Controller &amp; Information Architecture" class="topic-image" loading="lazy">
+            <img src="Infotainment/thanks.webp" alt="Thank You" class="topic-image" loading="lazy">
           </div>
         </div>
       </div>
@@ -376,7 +367,7 @@
 
       // Initial route from URL hash
       const initialHash = window.location.hash.replace('#', '').toLowerCase();
-      const validTopics = ['overview', 'research-models', 'survey', 'personas', 'storyboard', 'journey-competitor', 'solutions', 'working', 'usability-testing'];
+      const validTopics = ['overview', 'research-models', 'survey', 'personas', 'storyboard', 'journey-competitor', 'solutions', 'working'];
       if (validTopics.includes(initialHash)) {
         setTimeout(() => {
           scrollToTopic(initialHash);
