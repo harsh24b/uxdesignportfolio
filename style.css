@@ -1642,9 +1642,52 @@ body {
   overflow: hidden;
 }
 
+/* Rotating Half Circles on Left & Right of Experience & Honors Section */
+.experience-side-circle {
+  position: absolute;
+  top: 52%;
+  width: clamp(220px, 21vw, 320px);
+  height: clamp(220px, 21vw, 320px);
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experience-side-circle-left {
+  left: 0;
+  transform: translate(-55%, -50%);
+}
+
+.experience-side-circle-right {
+  right: 0;
+  transform: translate(55%, -50%);
+}
+
+.experience-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: rotateMandala 38s linear infinite;
+  will-change: transform;
+  opacity: 0.9;
+}
+
+.experience-side-circle-right .experience-circle-img {
+  animation-direction: reverse;
+}
+
+@media (max-width: 900px) {
+  .experience-side-circle {
+    display: none !important;
+  }
+}
+
 .experience-content-wrapper {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
