@@ -1656,12 +1656,12 @@ body {
 }
 
 .experience-side-circle-left {
-  left: 0;
+  left: -16px;
   transform: translate(-55%, -50%);
 }
 
 .experience-side-circle-right {
-  right: 0;
+  right: -16px;
   transform: translate(55%, -50%);
 }
 
