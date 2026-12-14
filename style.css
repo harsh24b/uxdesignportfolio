@@ -1057,18 +1057,18 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   margin-bottom: 36px;
   width: 100%;
-  text-align: center;
+  text-align: right;
 }
 
 .projects-header-left,
 .projects-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
 }
 
 .header-lotus-img {
@@ -1104,7 +1104,7 @@ body {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(20px, 4px);
+  transform: translate(0, 4px);
 }
 
 .projects-title {
@@ -1121,7 +1121,8 @@ body {
 
 .projects-more-btn {
   position: absolute;
-  right: 0;
+  left: 0;
+  right: auto;
   bottom: 2px;
 }
 
@@ -1708,11 +1709,11 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   margin-bottom: 36px;
   width: 100%;
-  text-align: center;
+  text-align: right;
   flex-shrink: 0;
 }
 
@@ -1720,7 +1721,7 @@ body {
 .experience-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
 }
 
 .experience-subtitle {
@@ -1734,7 +1735,7 @@ body {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(20px, 4px);
+  transform: translate(0, 4px);
 }
 
 .experience-title {
@@ -2134,18 +2135,18 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   margin-bottom: 36px;
   width: 100%;
-  text-align: center;
+  text-align: right;
   flex-shrink: 0;
 }
 
 .testimonials-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
 }
 
 .testimonials-subtitle {
@@ -2159,7 +2160,7 @@ body {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(20px, 4px);
+  transform: translate(0, 4px);
 }
 
 .testimonials-title {
@@ -4025,18 +4026,18 @@ body.sage-ai-page {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   margin-bottom: 24px;
   width: 100%;
-  text-align: center;
+  text-align: right;
   flex-shrink: 0;
 }
 
 .about-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
 }
 
 .about-subtitle {
@@ -4050,7 +4051,7 @@ body.sage-ai-page {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(20px, 4px);
+  transform: translate(0, 4px);
 }
 
 .about-title {
@@ -5408,9 +5409,9 @@ body.life-page {
     padding-left: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important;
+    align-items: flex-end !important;
     justify-content: center !important;
-    text-align: center !important;
+    text-align: right !important;
   }
 
   .projects-header-left,
@@ -5421,7 +5422,7 @@ body.life-page {
   .about-header-group {
     display: inline-flex !important;
     flex-direction: column !important;
-    align-items: flex-start !important;
+    align-items: flex-end !important;
   }
 
   .projects-header .btn-view-more {
