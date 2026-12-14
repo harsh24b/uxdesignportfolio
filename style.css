@@ -1639,27 +1639,7 @@ body {
   justify-content: center;
   align-items: flex-start;
   box-sizing: border-box;
-  overflow: visible;
-}
-
-.testimonials-top-arch {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(100% - 2px);
-  width: 100%;
-  line-height: 0;
-  font-size: 0;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.testimonials-top-arch-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
+  overflow: hidden;
 }
 
 /* Rotating Half Circles on Left & Right of Experience & Honors Section */
@@ -4019,27 +3999,7 @@ body.sage-ai-page {
   justify-content: center;
   align-items: flex-start;
   box-sizing: border-box;
-  overflow: visible;
-}
-
-.testimonials-top-arch {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(100% - 2px);
-  width: 100%;
-  line-height: 0;
-  font-size: 0;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.testimonials-top-arch-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
+  overflow: hidden;
 }
 
 .about-content-wrapper {
