@@ -613,13 +613,13 @@ body {
 
 .description-text {
   font-family: 'MozaicGEO', sans-serif;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  line-height: 1.22;
+  letter-spacing: 0.015em;
   margin: 0;
-  width: 220px;
-  /* Constrain width to wrap exactly into 5 lines */
+  width: 268px;
+  /* Constrain width to wrap cleanly into 5 lines */
   text-align: justify;
   /* Justify text to align both left and right edges */
 }
