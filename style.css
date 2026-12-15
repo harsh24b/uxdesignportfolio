@@ -1057,18 +1057,18 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   margin-bottom: 36px;
   width: 100%;
-  text-align: right;
+  text-align: center;
 }
 
 .projects-header-left,
 .projects-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .header-lotus-img {
@@ -1104,7 +1104,7 @@ body {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(0, 4px);
+  transform: translateY(4px);
 }
 
 .projects-title {
@@ -1121,8 +1121,7 @@ body {
 
 .projects-more-btn {
   position: absolute;
-  left: 0;
-  right: auto;
+  right: 0;
   bottom: 2px;
 }
 
@@ -1643,49 +1642,6 @@ body {
   overflow: hidden;
 }
 
-/* Rotating Half Circles on Left & Right of Experience & Honors Section */
-.experience-side-circle {
-  position: absolute;
-  top: 52%;
-  width: clamp(220px, 21vw, 320px);
-  height: clamp(220px, 21vw, 320px);
-  pointer-events: none;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.experience-side-circle-left {
-  left: -32px;
-  transform: translate(-55%, -50%);
-}
-
-.experience-side-circle-right {
-  right: -32px;
-  transform: translate(55%, -50%);
-}
-
-.experience-circle-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  animation: rotateMandala 38s linear infinite;
-  will-change: transform;
-  opacity: 0.9;
-}
-
-.experience-side-circle-right .experience-circle-img {
-  animation-direction: reverse;
-}
-
-@media (max-width: 900px) {
-  .experience-side-circle {
-    display: none !important;
-  }
-}
-
 .experience-content-wrapper {
   position: relative;
   z-index: 2;
@@ -1709,11 +1665,11 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   margin-bottom: 36px;
   width: 100%;
-  text-align: right;
+  text-align: center;
   flex-shrink: 0;
 }
 
@@ -1721,7 +1677,7 @@ body {
 .experience-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .experience-subtitle {
@@ -1735,7 +1691,7 @@ body {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(0, 4px);
+  transform: translateY(4px);
 }
 
 .experience-title {
@@ -1748,6 +1704,475 @@ body {
   margin: 0;
   display: flex;
   align-items: baseline;
+}
+
+/* ==========================================================================
+   Experience & Honors — Alternating Stamp Collage Showcase
+   ========================================================================== */
+.exp-showcase-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: clamp(64px, 7vw, 110px);
+}
+
+.exp-showcase-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 72px);
+  width: 100%;
+  position: relative;
+}
+
+.exp-collage-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1100px;
+}
+
+.exp-collage-stage {
+  position: relative;
+  width: clamp(240px, 24vw, 310px);
+  margin: 18px 24px 0 36px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.exp-collage-stage.is-tilting {
+  transition: transform 0.12s ease-out;
+}
+
+.exp-stamp-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 866 / 1162;
+  display: block;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(38px) scale(1.07) rotate(-3.5deg);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.exp-row-reverse .exp-stamp-wrapper {
+  transform: translateY(38px) scale(1.07) rotate(3.5deg);
+}
+
+.exp-showcase-row.is-revealed .exp-stamp-wrapper {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+.exp-showcase-row.is-revealed:hover .exp-stamp-wrapper {
+  filter: drop-shadow(0 18px 34px rgba(112, 1, 69, 0.14));
+}
+
+.exp-stamp-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 8.4%;
+  left: 11.2%;
+  right: 11.2%;
+  bottom: 8.4%;
+  border: 2px solid #7E0100;
+  pointer-events: none;
+  z-index: 4;
+  box-sizing: border-box;
+  transition: border-color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-showcase-row:hover .exp-stamp-wrapper::before {
+  border-color: #9e0201;
+}
+
+.exp-stamp-border {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.exp-stamp-main-slot {
+  position: absolute;
+  top: 10.6%;
+  left: 14.0%;
+  right: 14.0%;
+  bottom: 10.6%;
+  z-index: 3;
+  overflow: hidden;
+  background: #F5F0D2;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.exp-stamp-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.14);
+  filter: saturate(0.85);
+  transition:
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
+  will-change: transform;
+}
+
+.exp-showcase-row.is-revealed .exp-stamp-main-img {
+  transform: scale(1);
+  filter: saturate(1);
+}
+
+.exp-showcase-row.is-revealed .exp-collage-stage:hover .exp-stamp-main-img {
+  transform: scale(1.055);
+}
+
+.exp-bw-slot {
+  --bw-x: 0px;
+  --bw-y: 0px;
+  position: absolute;
+  left: -34%;
+  top: 39%;
+  width: 56%;
+  z-index: 5;
+  box-shadow: 0 10px 26px rgba(40, 20, 8, 0.16);
+  opacity: 0;
+  transform: translate3d(-44px, 22px, 0) rotate(-6deg) scale(0.92);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+    box-shadow 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.exp-showcase-row.is-revealed .exp-bw-slot {
+  opacity: 1;
+  transform: translate3d(var(--bw-x), var(--bw-y), 18px) rotate(0deg) scale(1);
+}
+
+.exp-showcase-row.is-revealed .exp-collage-stage:hover .exp-bw-slot {
+  transition:
+    opacity 0.3s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+  box-shadow: 0 18px 36px rgba(40, 20, 8, 0.24);
+}
+
+.exp-bw-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.exp-right-slot {
+  --right-y: 0px;
+  --rx: 0px;
+  --ry: 0px;
+  position: absolute;
+  right: -34%;
+  top: -8%;
+  width: 66%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(46px, calc(var(--right-y) + 24px), 0) rotate(5deg) scale(0.9);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+  will-change: transform, opacity;
+}
+
+.exp-right-slot-ciy {
+  --right-y: -50px;
+}
+
+.exp-right-slot-samsung {
+  --right-y: -60px;
+}
+
+.exp-right-slot-sigchi {
+  --right-y: -30px;
+}
+
+.exp-showcase-row.is-revealed .exp-right-slot {
+  opacity: 1;
+  transform: translate3d(var(--rx), calc(var(--right-y) + var(--ry)), 28px) rotate(0deg) scale(1);
+}
+
+.exp-showcase-row.is-revealed .exp-collage-stage:hover .exp-right-slot {
+  transition:
+    opacity 0.3s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile stamp click pop */
+.exp-collage-stage.is-popped .exp-stamp-wrapper {
+  transform: scale(0.965) !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.exp-collage-stage.is-popped .exp-bw-slot {
+  transform: translate3d(calc(var(--bw-x) - 8px), calc(var(--bw-y) - 6px), 30px) rotate(-3deg) scale(1.06) !important;
+}
+
+.exp-collage-stage.is-popped .exp-right-slot {
+  transform: translate3d(calc(var(--rx) + 8px), calc(var(--right-y) + var(--ry) - 8px), 38px) rotate(3deg) scale(1.07) !important;
+}
+
+.exp-right-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(40, 20, 8, 0.14));
+  transition: filter 0.35s ease;
+}
+
+.exp-showcase-row.is-revealed .exp-collage-stage:hover .exp-right-img {
+  filter: drop-shadow(0 20px 34px rgba(40, 20, 8, 0.22));
+}
+
+/* Clean Placeholders for Missing Photos */
+.exp-placeholder-main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: center;
+  background: #F4EECA;
+  border: 1px dashed rgba(112, 1, 69, 0.35);
+}
+
+.exp-placeholder-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #700145;
+  padding: 3px 8px;
+  border: 1px solid rgba(112, 1, 69, 0.25);
+  background: #FFFCDE;
+}
+
+.exp-placeholder-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-style: italic;
+  font-weight: 600;
+  color: #4A2C11;
+}
+
+.exp-placeholder-bw {
+  width: 100%;
+  aspect-ratio: 480 / 368;
+  background: #F4EECA;
+  border: 2.5px solid #700145;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #700145;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-sizing: border-box;
+}
+
+.exp-placeholder-right {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 252, 222, 0.92);
+  border: 1.5px dashed rgba(112, 1, 69, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #700145;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Right/Left Narrative Typography Column - Equal Gapping, Full Column Width */
+.exp-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.exp-text-col > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.exp-showcase-row.is-revealed .exp-text-col > *:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
+}
+
+.exp-showcase-row.is-revealed .exp-text-col > *:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.exp-showcase-row.is-revealed .exp-text-col > *:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.27s;
+}
+
+.exp-showcase-row.is-revealed .exp-text-col > *:nth-child(4) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.34s;
+}
+
+.exp-brand-logo-wrap {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.exp-brand-logo {
+  height: clamp(22px, 2vw, 28px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.exp-brand-logo-ciy {
+  height: clamp(28px, 2.5vw, 34px);
+}
+
+.exp-brand-logo-samsung {
+  height: clamp(32px, 3vw, 42px);
+  transform: translateY(10px);
+}
+
+.exp-brand-logo-sigchi {
+  height: clamp(26px, 2.3vw, 32px);
+}
+
+.exp-role-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-style: italic;
+  font-weight: 600;
+  color: #2b1f14;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.exp-showcase-row:hover .exp-role-title {
+  color: #700145;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-stamp-wrapper,
+  .exp-stamp-main-img,
+  .exp-bw-slot,
+  .exp-right-slot,
+  .exp-text-col > *,
+  .exp-collage-stage {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .exp-stamp-wrapper,
+  .exp-stamp-main-img,
+  .exp-bw-slot,
+  .exp-text-col > * {
+    transform: none !important;
+  }
+
+  .exp-right-slot {
+    transform: translate3d(0, var(--right-y, 0px), 0) !important;
+  }
+}
+
+.exp-accent-two {
+  font-size: 1.38em;
+  line-height: 1;
+  display: inline-block;
+}
+
+.exp-date-range {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(12px, 0.9vw, 13.5px);
+  font-weight: 500;
+  color: #4A2C11;
+  margin: 0;
+  line-height: 1.25;
+  display: block;
+}
+
+.exp-narrative {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(13px, 0.95vw, 14.5px);
+  font-weight: 400;
+  line-height: 1.62;
+  color: #382514;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .exp-showcase-list {
+    gap: 54px;
+  }
+
+  .exp-showcase-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .exp-row-reverse .exp-collage-col {
+    order: -1;
+  }
+
+  .exp-collage-stage {
+    width: clamp(190px, 52vw, 250px);
+    margin: 22px 32px 0 36px;
+  }
+
+  .exp-text-col {
+    max-width: 100%;
+    align-items: flex-start;
+  }
 }
 
 /* Milestones List & Interactive Accordion Cards */
@@ -2135,18 +2560,18 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   margin-bottom: 36px;
   width: 100%;
-  text-align: right;
+  text-align: center;
   flex-shrink: 0;
 }
 
 .testimonials-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .testimonials-subtitle {
@@ -2160,7 +2585,7 @@ body {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(0, 4px);
+  transform: translateY(4px);
 }
 
 .testimonials-title {
@@ -2376,7 +2801,7 @@ body {
 /* Contact / Footer Section (Single continuous scroll after Testimonials) */
 .footer-section {
   position: relative;
-  z-index: 4;
+  z-index: 6;
   width: 100%;
   min-height: 100vh;
   background-color: #700145;
@@ -2386,7 +2811,7 @@ body {
   align-items: center;
   box-sizing: border-box;
   padding: clamp(65px, 8.5vh, 95px) clamp(16px, 2.2vw, 32px) clamp(16px, 2.2vw, 32px) clamp(16px, 2.2vw, 32px);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .footer-headline-container {
@@ -4026,18 +4451,18 @@ body.sage-ai-page {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   margin-bottom: 24px;
   width: 100%;
-  text-align: right;
+  text-align: center;
   flex-shrink: 0;
 }
 
 .about-header-group {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .about-subtitle {
@@ -4051,7 +4476,7 @@ body.sage-ai-page {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(0, 4px);
+  transform: translateY(4px);
 }
 
 .about-title {
@@ -5409,9 +5834,9 @@ body.life-page {
     padding-left: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    align-items: flex-end !important;
+    align-items: center !important;
     justify-content: center !important;
-    text-align: right !important;
+    text-align: center !important;
   }
 
   .projects-header-left,
@@ -5422,7 +5847,7 @@ body.life-page {
   .about-header-group {
     display: inline-flex !important;
     flex-direction: column !important;
-    align-items: flex-end !important;
+    align-items: flex-start !important;
   }
 
   .projects-header .btn-view-more {
@@ -6362,7 +6787,7 @@ html:has(body.about-page) {
   align-self: flex-end;
   text-align: right;
   width: 100%;
-  transform: translate(20px, 4px);
+  transform: translateY(4px);
 }
 
 .about-title {
@@ -6917,7 +7342,7 @@ body.about-page,
 .about-page .footer-section {
   margin-top: 0;
   position: relative;
-  z-index: 3;
+  z-index: 6;
 }
 
 @media (max-width: 768px) {
