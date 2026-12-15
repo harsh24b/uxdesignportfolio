@@ -1028,8 +1028,13 @@ body {
   border-radius: inherit;
 }
 
+.work-page-wrapper {
+  padding-bottom: 0 !important;
+}
+
 .work-page-wrapper .projects-section {
   padding-top: clamp(100px, 8.5vw, 130px) !important;
+  padding-bottom: clamp(180px, 18vw, 280px) !important;
 }
 
 .projects-content-wrapper {
@@ -2804,6 +2809,7 @@ body {
   z-index: 6;
   width: 100%;
   min-height: 100vh;
+  margin-top: 0;
   background-color: #700145;
   display: flex;
   flex-direction: column;
@@ -3680,6 +3686,7 @@ body.sage-ai-page {
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
+  padding-bottom: clamp(110px, 13vw, 210px);
 }
 
 .case-study-container {
@@ -4420,7 +4427,7 @@ body.sage-ai-page {
   border-radius: 0;
   box-shadow: none;
   border-top: none;
-  padding: calc(2.2vw + 100px) calc(7.2vw + 60px) 140px calc(7.2vw + 60px);
+  padding: calc(2.2vw + 100px) calc(7.2vw + 60px) calc(140px + clamp(90px, 12vw, 190px)) calc(7.2vw + 60px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -6217,6 +6224,16 @@ body.life-page {
     padding: 11px 16px !important;
   }
 
+  /* Hide scalloped arches on mobile */
+  .testimonials-top-arch,
+  .footer-top-arch {
+    display: none !important;
+  }
+
+  .case-study-page-wrapper {
+    padding-bottom: 0 !important;
+  }
+
   /* Footer / Contact Section (index.html, work.html) */
   .footer-section {
     padding: clamp(36px, 6vw, 60px) 16px 0 16px !important;
@@ -7337,6 +7354,10 @@ body.about-page,
   max-width: 680px;
   margin-top: 6px;
   z-index: 10;
+}
+
+.about-page .life-story-section[data-section="art"] {
+  padding-bottom: clamp(110px, 13vw, 210px);
 }
 
 .about-page .footer-section {
