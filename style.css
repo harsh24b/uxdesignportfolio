@@ -1787,15 +1787,11 @@ body {
   left: 11.2%;
   right: 11.2%;
   bottom: 8.4%;
-  border: 2px solid #7E0100;
+  border: 2px solid #700145;
   pointer-events: none;
   z-index: 4;
   box-sizing: border-box;
   transition: border-color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.exp-showcase-row:hover .exp-stamp-wrapper::before {
-  border-color: #9e0201;
 }
 
 .exp-stamp-border {
