@@ -7618,7 +7618,7 @@ body.about-page,
   width: 100%;
   max-width: 1260px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 3.2vw, 40px);
+  padding: 0 clamp(16px, 3.2vw, 40px) clamp(150px, 15vw, 240px) clamp(16px, 3.2vw, 40px);
   box-sizing: border-box;
 }
 
